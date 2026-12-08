@@ -13,6 +13,13 @@
 # public/_redirects (written by scripts/migrate-wp); these are the fixed ones from the old site.
 # ---------------------------------------------------------------------------
 
+# preview.wewater.org was the site's address before it went live; send old links to the live site.
+[[redirects]]
+  from = "https://preview.wewater.org/*"
+  to = "https://www.wewater.org/:splat"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/shop"
   to = "https://shop.wewater.org/"
