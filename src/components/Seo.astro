@@ -23,7 +23,7 @@ const { title, description, locale, image, type = 'website', noindex = false } =
 const site = Astro.site ?? new URL('https://www.wewater.org');
 const canonical = new URL(Astro.url.pathname, site).href;
 // No canonical on noindex pages: a canonical pointing at www.wewater.org from a noindex page
-// (e.g. on preview.wewater.org) sends search engines mixed signals.
+// (e.g. on a deploy preview) sends search engines mixed signals.
 const indexable = !noindex && allowIndexing;
 
 const basePath = unlocalizePath(Astro.url.pathname);

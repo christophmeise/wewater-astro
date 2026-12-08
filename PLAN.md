@@ -1,6 +1,6 @@
 # WeWater rebuild plan
 
-Status (2026-11-18): phases 0–5 done (analytics open) and the automated part of phase 6. All pages are rebuilt in de/en/fr, all content is migrated, and every page type scores Lighthouse 100/100/100/100 on mobile and desktop. Next: phase 7 (cutover), which needs the WeWater team: connect Netlify, review open content questions (see "Open items for WeWater"), then switch the domain.
+Status (2026-12-08): the new site is live on www.wewater.org (cutover step 1 done). All pages are rebuilt in de/en/fr, all content is migrated, and every page type scores Lighthouse 100/100/100/100 on mobile and desktop. Still open: analytics, the legal review and the content questions under "Open items for WeWater", and cutover steps 2–4.
 
 ## Goal
 
@@ -233,14 +233,12 @@ The content schemas and `astro check` catch mistakes before a deploy. Every chan
 - [Tailwind CSS v4.x releases](https://releases.sh/tailwind-css/tailwind-css.md)
 - Package versions checked on the npm registry on 2026-11-18: astro 7.4.12, @astrojs/mdx 8.1.6, @astrojs/sitemap 3.7.5, tailwindcss 4.3.5, @lhci/cli 0.16.1, @playwright/test 1.65.1, @11ty/eleventy 3.1.8, next 16.4.6.
 
-## Open items for WeWater (before cutover)
+## Open items for WeWater
 
 **Netlify and analytics**
-- The Netlify project is `wewater-updated` (team steven-hille's team). It builds from `netlify.toml` and is being set up at preview.wewater.org.
+- The Netlify project is `wewater-updated` (team steven-hille's team). It builds from `netlify.toml` and serves www.wewater.org; wewater.org and preview.wewater.org redirect there. The old Gatsby site is still deployed in the project `wewater-frontend` (wewater-frontend.netlify.app): to roll back, move the two domains back to it.
 - The code lives at `wewaterorg/wewater-astro` (private). Netlify still deploys from `christophmeise/wewater-astro` until the project is relinked to the WeWater repo.
-- preview.wewater.org runs next to the live site, so it is kept out of search engines: `SITE_NOINDEX` in `netlify.toml` adds a noindex tag and header and drops the canonical (see `src/lib/indexing.ts`).
-- preview.wewater.org and the deploy previews are password-protected. Netlify's own password protection needs a paid plan, so `netlify/edge-functions/password.ts` asks for the password stored in the `SITE_PASSWORD` environment variable in the Netlify UI (any username). Changing the password takes effect with the next deploy.
-- Analytics (decision 2): no analytics script is installed yet. Choose a cookieless tool (Plausible or Netlify Analytics); adding its script also needs its origin in the CSP in `netlify.toml`.
+- Analytics (decision 2): no analytics script is installed yet (the old site loaded Hotjar). Choose a cookieless tool (Plausible or Netlify Analytics); adding its script also needs its origin in the CSP in `netlify.toml`.
 
 **Legal review**
 - Datenschutzerklärung (`src/pages/[...lang]/dataprotection.astro`): every change is marked with a `DATENSCHUTZ-REVIEW` comment in the source.
@@ -257,7 +255,7 @@ The content schemas and `astro check` catch mistakes before a deploy. Every chan
 - Team: Raphaela Küppers and Frank Paschen have no portrait or bio.
 
 **Cutover (phase 7)**
-1. Point wewater.org at the Netlify site. Delete the `[context.production.environment]` block with `SITE_NOINDEX` from `netlify.toml` so wewater.org gets indexed, and delete `netlify/edge-functions/password.ts` and the `SITE_PASSWORD` variable in Netlify so it is public.
+1. ✅ 2026-12-08: www.wewater.org and wewater.org moved to the Netlify project `wewater-updated`. The noindex flag (`SITE_NOINDEX`) and the password gate for preview.wewater.org were removed.
 2. Keep wewaterbackend.org online read-only for a while, so old PDF links in emails and on betterplace keep working.
 3. Watch for 404s and add redirects to `public/_redirects`.
 4. Retire WordPress and delete `scripts/migrate-wp/`.
