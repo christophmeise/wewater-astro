@@ -236,8 +236,10 @@ The content schemas and `astro check` catch mistakes before a deploy. Every chan
 ## Open items for WeWater
 
 **Netlify and analytics**
-- The Netlify project is `wewater-updated` (team steven-hille's team). It builds from `netlify.toml` and serves www.wewater.org; wewater.org and preview.wewater.org redirect there. The old Gatsby site is still deployed in the project `wewater-frontend` (wewater-frontend.netlify.app): to roll back, move the two domains back to it.
-- The code lives at `wewaterorg/wewater-astro` (private). Netlify still deploys from `christophmeise/wewater-astro` until the project is relinked to the WeWater repo.
+- The Netlify project is `wewater-updated` (team steven-hille's team). It builds `main` from `netlify.toml` and serves www.wewater.org; wewater.org redirects there. The old Gatsby site is still deployed in the project `wewater-frontend` (wewater-frontend.netlify.app): to roll back, move the two domains back to it.
+- The code lives at `wewaterorg/wewater-astro` (private), and Netlify deploys from that repo (relinked 2026-12-08). `christophmeise/wewater-astro` is an old copy: pushing there no longer deploys anything.
+- preview.wewater.org is a second Netlify project, `wewater-preview`, that builds the `preview` branch (set up 2026-12-09). Its environment variables `SITE_NOINDEX=true` and `SITE_PASSWORD` keep it out of search engines and behind a password. Netlify can only serve a branch on a subdomain of the same project with Netlify DNS, and wewater.org's DNS is at All-Inkl, hence the second project.
+- DNS (All-Inkl): the `www` CNAME still points to `wewater-frontend.netlify.app`. It works because Netlify routes by domain name, but it should point to `wewater-updated.netlify.app`, and the `preview` CNAME to `wewater-preview.netlify.app`; the domain owner has instructions to change both.
 - Analytics (decision 2): no analytics script is installed yet (the old site loaded Hotjar). Choose a cookieless tool (Plausible or Netlify Analytics); adding its script also needs its origin in the CSP in `netlify.toml`.
 
 **Legal review**

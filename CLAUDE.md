@@ -1,6 +1,6 @@
 # WeWater website
 
-Static website for [wewater.org](https://www.wewater.org), built with Astro 7. There is no CMS: every page, blog post, project and team member is a file in this repo. Maintainers change the site by editing these files (usually by asking Claude), opening a pull request and merging it after the checks pass. Netlify deploys `main` to wewater.org.
+Static website for [wewater.org](https://www.wewater.org), built with Astro 7. There is no CMS: every page, blog post, project and team member is a file in this repo. Maintainers change the site by editing these files (usually by asking Claude), opening a pull request against `preview` and merging it after the checks pass. Netlify deploys `preview` to preview.wewater.org (password-protected) and `main` to wewater.org: a change goes live when `preview` is merged into `main`.
 
 The rebuild plan and status are in [PLAN.md](PLAN.md).
 
@@ -197,6 +197,15 @@ CI fails if any page in `tests/routes.json` drops below 100 in Lighthouse perfor
 
 ## Deploys
 
+There are two Netlify projects, both built from this repo:
+
+| Branch | Netlify project | Address |
+|---|---|---|
+| `preview` | `wewater-preview` | preview.wewater.org (password, not indexed) |
+| `main` | `wewater-updated` | www.wewater.org (live) |
+
+- Open pull requests against `preview`, not `main`. Merging one updates preview.wewater.org. To publish, open a pull request from `preview` into `main` and merge it.
+- Never commit to `main` directly. If `main` ever has a commit that `preview` lacks, merge `main` into `preview` first.
 - Every pull request gets a Netlify deploy preview. Previews are not indexed by search engines; `src/pages/robots.txt.ts` handles that.
-- Merging to `main` deploys to production.
+- preview.wewater.org and its deploy previews ask for a password: `netlify/edge-functions/password.ts` checks the `SITE_PASSWORD` variable, which is set only in `wewater-preview`. That project also sets `SITE_NOINDEX=true` (see `src/lib/indexing.ts`). `npm run dev` asks for no password.
 - The CI workflow (`.github/workflows/ci.yml`) runs check, build, internal link check, Lighthouse (mobile and desktop) and the visual comparison. The visual comparison is informational until the rebuild is signed off.

@@ -2,8 +2,9 @@
  * Whether search engines may index this build.
  *
  * - Netlify deploy previews and branch deploys (CONTEXT other than "production"): never.
- * - SITE_NOINDEX=true: never. Set it in netlify.toml for a production build that must stay out of
- *   search (the site used it as preview.wewater.org before it went live on wewater.org).
+ * - SITE_NOINDEX=true: never. Set as an environment variable in the Netlify UI of `wewater-preview`
+ *   (preview.wewater.org): its builds are "production" builds of the `preview` branch and must not
+ *   compete with wewater.org in search.
  * - Local builds and CI: yes, so Lighthouse checks the real SEO tags.
  *
  * Read at build time by Seo.astro (robots meta, canonical), robots.txt and astro.config.mjs
